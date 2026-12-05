@@ -1,5 +1,5 @@
 # EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
-## Date:
+## Date: 05/11/2026
 ## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
@@ -19,12 +19,74 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 
 ## PROGRAM
 
+```
+math.html
+
+<html>
+    <head>
+        <title>samplepage</title>
+        </head>
+        <body>
+            <h1>Narmatha(26018962)</h1>
+            <h2>Churn Rate</h2>
+            <form method="POST">
+                {%csrf_token%}<br></br>
+                <label>Customerslost</label>
+                <input type = "number" name="lost" value="{{1}}"><br></br>
+                <label>InitialCustomer:</label>
+                <input type="number" name="initial" value="{{i}}"><br></br>
+                <input type="submit"  value="{{churnrate}}"><br></br>
+                <label>ChurnRate:</label>
+                <input type="number" value="{{churnrate}}"><br></br>
+            </form>
+
+        </body>
+
+</html>
+
+```
+
+```
+views.py
+
+from django.shortcuts import render
+def churn_rate(request):
+    l = float(request.POST.get('lost', '0'))
+    i = float(request.POST.get('initial', '0'))
+
+    churnrate = (l/i)*100 if request.method == 'POST' else 0
+
+    print("Customerslost =", l)
+    print("InitialCustomers =", i)
+    print("ChurnRate =", churnrate)
+
+    return render(
+        request,
+        'myapp/math.html',
+        {'l': l, 'i': i, 'churnrate': churnrate}
+    )
+
+```
 
 
+```
+urls.py
+
+from django.contrib import admin
+from django.urls import path
+from myapp import views
+
+urlpatterns = [
+    path('', views.churn_rate, name='churn_rate'),
+]
+```
 ## OUTPUT
 
+![alt text](./image.png)
 
-
+![alt text](./image-1.png)
+![alt text](./image-2.png)
+![alt text](./image-3.png)
 ## RESULT
 
 A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
