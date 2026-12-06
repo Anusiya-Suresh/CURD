@@ -23,38 +23,41 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 math.html
 
 <html>
-    <head>
-        <title>samplepage</title>
-        </head>
-        <body>
-            <h1>Narmatha(26018962)</h1>
-            <h2>Churn Rate</h2>
-            <form method="POST">
-                {%csrf_token%}<br></br>
-                <label>Customerslost</label>
-                <input type = "number" name="lost" value="{{1}}"><br></br>
-                <label>InitialCustomer:</label>
-                <input type="number" name="initial" value="{{i}}"><br></br>
-                <input type="submit"  value="{{churnrate}}"><br></br>
-                <label>ChurnRate:</label>
-                <input type="number" value="{{churnrate}}"><br></br>
-            </form>
+<head>
+    <title>samplepage</title>
+</head>
+<body>
 
-        </body>
+    <h2>Churn Rate</h2>
 
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Customers Lost:</label>
+        <input type="number" name="lost" value="{{l}}"><br><br>
+
+        <label>Initial Customer:</label>
+        <input type="number" name="initial" value="{{i}}"><br><br>
+
+        <input type="submit" value="Calculate"><br><br>
+
+        <label>Churn Rate:</label>
+        <input type="text" value="{{churnrate}}" readonly>
+    </form>
+</body>
 </html>
-
 ```
 
 ```
 views.py
 
 from django.shortcuts import render
-def churn_rate(request):
-    l = float(request.POST.get('lost', '0'))
-    i = float(request.POST.get('initial', '0'))
 
-    churnrate = (l/i)*100 if request.method == 'POST' else 0
+def churn_rate(request):
+    l = float(request.POST.get('lost', 0))
+    i = float(request.POST.get('initial', 0))
+
+    churnrate = (l/i)*100 if request.method == 'POST' and i != 0 else 0
 
     print("Customerslost =", l)
     print("InitialCustomers =", i)
@@ -62,7 +65,7 @@ def churn_rate(request):
 
     return render(
         request,
-        'myapp/math.html',
+        'math.html',
         {'l': l, 'i': i, 'churnrate': churnrate}
     )
 
@@ -70,7 +73,7 @@ def churn_rate(request):
 
 
 ```
-urls.py
+urls.py 
 
 from django.contrib import admin
 from django.urls import path
